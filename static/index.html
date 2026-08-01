@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuzzy Logic CDSS — Clinical Decision Support</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>🩺 Fuzzy Logic Clinical Decision Support</h1>
+    <p class="subtitle">
+      Estimates overall health risk from vital signs using classic Mamdani
+      fuzzy inference.
+    </p>
+    <p class="disclaimer">
+      ⚠️ Learning exercise — <strong>not</strong> medical advice.
+    </p>
+  </header>
+
+  <main class="layout">
+
+    <!-- ======= Input panel ======= -->
+    <section class="card input-panel">
+      <h2>Vital Signs</h2>
+
+      <div class="control">
+        <label for="hr">Heart Rate <span class="unit">(bpm)</span></label>
+        <div class="slider-row">
+          <input type="range" id="hr" min="30" max="200" value="75" step="1" />
+          <input type="number" id="hr-num" min="30" max="200" value="75" step="1" />
+        </div>
+        <div class="bars" id="hr-bars"></div>
+      </div>
+
+      <div class="control">
+        <label for="bp">Systolic Blood Pressure <span class="unit">(mmHg)</span></label>
+        <div class="slider-row">
+          <input type="range" id="bp" min="50" max="220" value="120" step="1" />
+          <input type="number" id="bp-num" min="50" max="220" value="120" step="1" />
+        </div>
+        <div class="bars" id="bp-bars"></div>
+      </div>
+
+      <div class="control">
+        <label for="spo2">Oxygen Saturation <span class="unit">(SpO₂ %)</span></label>
+        <div class="slider-row">
+          <input type="range" id="spo2" min="70" max="100" value="98" step="1" />
+          <input type="number" id="spo2-num" min="70" max="100" value="98" step="1" />
+        </div>
+        <div class="bars" id="spo2-bars"></div>
+      </div>
+
+      <button id="evaluate-btn" class="primary-btn">Evaluate Risk</button>
+    </section>
+
+    <!-- ======= Result panel ======= -->
+    <section class="card result-panel">
+      <h2>Result</h2>
+
+      <div id="placeholder" class="placeholder">
+        Enter vital signs and press <em>Evaluate Risk</em>.
+      </div>
+
+      <div id="result" class="hidden">
+        <div class="risk-badge hidden" id="risk-badge"></div>
+
+        <div class="score-block">
+          <div class="score-label">Risk Score</div>
+          <div class="score-value" id="score-value">—</div>
+          <div class="gauge">
+            <div class="gauge-fill" id="gauge-fill"></div>
+            <div class="gauge-scale">
+              <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reasons">
+          <h3>Reasons</h3>
+          <ul id="reasons-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======= Membership function plots ======= -->
+  <section class="card plots-card">
+    <h2>Membership Functions</h2>
+    <p class="muted">
+      Generated with matplotlib. Regenerate anytime with:
+      <code>python fuzzy_cdss.py --plot</code>
+    </p>
+    <div class="plot-grid">
+      <figure>
+        <img src="membership_functions.png" alt="Membership functions plot"
+             onerror="this.closest('figure').querySelector('.plot-fallback').style.display='block'" />
+        <figcaption class="plot-fallback" style="display:none">
+          Plot not found. Run <code>python fuzzy_cdss.py --plot</code> to generate it.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    Fuzzy Logic CDSS — Academic learning project.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
